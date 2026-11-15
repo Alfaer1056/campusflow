@@ -1,0 +1,11 @@
+/* Порядок слоёв: чем позже, тем выше приоритет (для normal) */
+@layer reset, legacy, tokens, base, components, states, utilities;
+
+/* Чужой CSS теперь в слое legacy. Его вес будет ниже, чем у components. */
+@import url('./legacy.css') layer(legacy);
+
+@import url('./tokens.css') layer(tokens);
+@import url('./base.css') layer(base);
+@import url('./components.css') layer(components);
+@import url('./states.css') layer(states);
+@import url('./utilities.css') layer(utilities);

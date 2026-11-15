@@ -1,123 +1,52 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>ATLAS UI Kit — дизайн-система Help Desk</title>
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/components.css">
-  <script src="js/theme.js" defer></script>
+  <title>Atlas UI — CSS Architecture Rescue</title>
+  <link rel="stylesheet" href="./css/app.css">
+  <script type="module" src="./js/app.js"></script>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="#main" aria-label="ATLAS UI Kit — к содержимому">
-        <span class="brand__mark" aria-hidden="true">A/</span>
-        <span><strong>ATLAS</strong><small>Interface system / v0.1</small></span>
-      </a>
-      <div class="toolbar" aria-label="Настройки отображения">
-        <div class="toolbar__field">
-          <label for="theme-select">Тема</label>
-          <select id="theme-select" class="select select--toolbar">
-            <option value="auto">Системная</option>
-            <option value="light">Светлая</option>
-            <option value="dark">Тёмная</option>
-          </select>
-        </div>
-        <div class="toolbar__field">
-          <label for="density-select">Плотность</label>
-          <select id="density-select" class="select select--toolbar">
-            <option value="normal">Обычная</option>
-            <option value="compact">Компактная</option>
-          </select>
-        </div>
+  <a class="skip-link" href="#workbench">Перейти к компонентам</a>
+  <header class="site-header">
+    <div class="shell site-header__content">
+      <a href="#top" class="brand" aria-label="Atlas UI, главная"><span class="brand__mark">A</span><span>ATLAS <strong>UI</strong><small>component lab / v0.6</small></span></a>
+      <nav class="nav" aria-label="Главная навигация"><a href="#workbench">Компоненты</a><a href="#incidents">Инциденты</a><a href="#legacy-zone">Legacy</a></nav>
+      <div class="site-header__actions">
+        <button class="ui-button ui-button--ghost ui-button--sm" id="theme-toggle" type="button" aria-pressed="false">🌙 Сменить тему</button>
+        <button class="ui-button ui-button--primary ui-button--sm" id="open-dialog" type="button">Настройки UI ↗</button>
       </div>
-    </header>
-
-    <main id="main" class="main">
-      <section class="hero" aria-labelledby="page-title">
-        <div>
-          <p class="eyebrow">Библиотека интерфейса · Учебный проект</p>
-          <h1 id="page-title">Дизайн-система <span>Help Desk</span></h1>
-          <p class="hero__lead">Один набор токенов управляет цветами, типографикой, отступами, размерами компонентов и двумя темами. Измените тему или плотность и проследите за поведением интерфейса.</p>
-        </div>
-        <div class="hero__aside">
-          <p class="eyebrow">Сборка 01 / CSS + JS</p>
-          <strong>Centralized by design.</strong>
-          <span>Изменение роли — в одном месте, результат — во всех компонентах.</span>
-        </div>
-      </section>
-
-      <section class="section" aria-labelledby="colors-title">
-        <div class="section__heading"><div><p class="section__number">01 — ОСНОВЫ</p><h2 id="colors-title">Цветовые роли</h2></div><p>Семантические имена вместо случайных HEX-значений</p></div>
-        <div class="swatches">
-          <div class="swatch"><span class="swatch__color swatch__color--primary"></span><strong>Primary</strong><code>--color-primary</code></div>
-          <div class="swatch"><span class="swatch__color swatch__color--surface"></span><strong>Surface</strong><code>--color-surface</code></div>
-          <div class="swatch"><span class="swatch__color swatch__color--subtle"></span><strong>Subtle</strong><code>--color-surface-subtle</code></div>
-          <div class="swatch"><span class="swatch__color swatch__color--text"></span><strong>Text</strong><code>--color-text</code></div>
-          <div class="swatch"><span class="swatch__color swatch__color--border"></span><strong>Control border</strong><code>--color-border-control</code></div>
-          <div class="swatch"><span class="swatch__color swatch__color--success"></span><strong>Success</strong><code>--color-success</code></div>
-        </div>
-      </section>
-
-      <div class="section-grid">
-        <section class="section section--card" aria-labelledby="type-title">
-          <div class="section__heading"><div><p class="section__number">02 — ОСНОВЫ</p><h2 id="type-title">Типографика</h2></div></div>
-          <div class="type-samples">
-            <div class="type-row"><code>display</code><p class="type-display">Система, а не набор стилей</p></div>
-            <div class="type-row"><code>heading</code><p class="type-heading">Заголовок секции</p></div>
-            <div class="type-row"><code>body</code><p class="type-body">Рабочий текст, который читают каждый день.</p></div>
-            <div class="type-row"><code>small</code><p class="type-small">Вспомогательная информация для интерфейса.</p></div>
-          </div>
-        </section>
-        <section class="section section--card" aria-labelledby="space-title">
-          <div class="section__heading"><div><p class="section__number">03 — ОСНОВЫ</p><h2 id="space-title">Шкала отступов</h2></div></div>
-          <div class="space-samples">
-            <div class="space-row"><code>4px</code><span style="--bar-width:var(--space-1)"></span></div>
-            <div class="space-row"><code>8px</code><span style="--bar-width:var(--space-2)"></span></div>
-            <div class="space-row"><code>12px</code><span style="--bar-width:var(--space-3)"></span></div>
-            <div class="space-row"><code>16px</code><span style="--bar-width:var(--space-4)"></span></div>
-            <div class="space-row"><code>24px</code><span style="--bar-width:var(--space-6)"></span></div>
-            <div class="space-row"><code>32px</code><span style="--bar-width:var(--space-8)"></span></div>
-          </div>
-        </section>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero__copy"><span class="eyebrow">LAB / ARCH-07 · FRONTEND ENGINEERING</span>
+        <h1 id="hero-title">Одна библиотека.<br><span>Слишком много конфликтов.</span></h1>
+        <p>После слияния двух команд состояния компонентов ведут себя непредсказуемо. Исследуйте исходный код, исправьте архитектуру и докажите корректность результата.</p>
+        <div class="hero__actions"><a href="#workbench" class="ui-button ui-button--primary">Открыть стенд</a><a href="#incidents" class="ui-button ui-button--secondary">Изучить симптомы</a></div>
       </div>
-
-      <section class="section" aria-labelledby="buttons-title">
-        <div class="section__heading"><div><p class="section__number">04 — КОМПОНЕНТЫ</p><h2 id="buttons-title">Кнопки и состояния</h2></div><p>Hover, active, focus-visible, disabled</p></div>
-        <div class="demo-panel">
-          <div class="button-list">
-            <button class="button button--primary" id="demo-action" type="button">Создать заявку</button>
-            <button class="button button--secondary" type="button">Вторичное действие</button>
-            <button class="button button--ghost" type="button">Без заливки</button>
-            <button class="button button--primary" type="button" disabled>Недоступно</button>
-          </div>
-          <p class="hint" id="demo-feedback" role="status" aria-live="polite">Нажмите первую кнопку для демонстрации обратной связи.</p>
-        </div>
-      </section>
-
-      <div class="section-grid">
-        <section class="section section--card" aria-labelledby="fields-title">
-          <div class="section__heading"><div><p class="section__number">05 — КОМПОНЕНТЫ</p><h2 id="fields-title">Поля ввода</h2></div></div>
-          <form class="form-stack" action="#" onsubmit="return false">
-            <div class="field"><label for="name">Имя пользователя <span aria-hidden="true">*</span></label><input class="input" id="name" name="name" autocomplete="name" placeholder="Например, Алексей" required></div>
-            <div class="field"><label for="email">Электронная почта</label><input class="input" id="email" name="email" type="email" value="wrong-address" aria-invalid="true" aria-describedby="email-error"><span class="field__error" id="email-error">Проверьте формат адреса электронной почты.</span></div>
-            <div class="field"><label for="blocked">Закрытое поле</label><input class="input" id="blocked" value="Недоступно для изменения" disabled></div>
-          </form>
+      <div class="hero__panel" aria-label="Сводка инцидента"><span class="eyebrow">INCIDENT SUMMARY</span><div class="hero__signal">CSS <b>↯</b></div><div class="metric-grid"><div><strong>07</strong><small>семейств компонентов</small></div><div><strong>18</strong><small>внедрённых дефектов</small></div><div><strong>06</strong><small>контрольных ширин</small></div></div><p>Каждый симптом должен иметь доказанную причину и регрессионную проверку.</p></div>
+    </section>
+    <div class="shell app-layout">
+      <aside class="sidebar"><div class="sidebar__title">СПРАВОЧНИК ЛАБОРАТОРИИ</div><nav aria-label="Разделы стенда"><a href="#buttons">01 · Кнопки</a><a href="#fields">02 · Поля</a><a href="#cards">03 · Карточки</a><a href="#tags">04 · Теги</a><a href="#alerts">05 · Уведомления</a><a href="#switches">06 · Переключатели</a><a href="#dialogs">07 · Диалоги</a></nav><p class="sidebar__hint">Фиксируйте фактические стили через DevTools → Computed / Layers.</p></aside>
+      <div class="workbench" id="workbench">
+        <section class="lab-section" id="buttons" aria-labelledby="buttons-title"><div class="section-heading"><div><span class="eyebrow">COMPONENT 01</span><h2 id="buttons-title">Кнопки и варианты</h2></div><span class="ui-tag ui-tag--neutral">4 варианта · 3 размера</span></div><p class="section-intro">Проверьте приоритет, hover, focus-visible, active и disabled для каждого варианта.</p>
+          <div class="sample-panel"><div class="sample-row"><button class="ui-button ui-button--primary" type="button">Основное действие</button><button class="ui-button ui-button--secondary" type="button">Вторичное</button><button class="ui-button ui-button--ghost" type="button">Тихое действие</button><button class="ui-button ui-button--danger" type="button">Удалить</button></div><div class="sample-row"><button class="ui-button ui-button--primary ui-button--sm" type="button">Маленькая</button><button class="ui-button ui-button--primary" type="button">Обычная</button><button class="ui-button ui-button--primary ui-button--lg" type="button">Большая</button><button class="ui-button ui-button--primary" disabled type="button">Недоступна</button></div></div>
         </section>
-        <section class="section section--card" aria-labelledby="alerts-title">
-          <div class="section__heading"><div><p class="section__number">06 — КОМПОНЕНТЫ</p><h2 id="alerts-title">Уведомления</h2></div></div>
-          <div class="alert-stack">
-            <div class="alert alert--info" role="status"><span class="alert__symbol" aria-hidden="true">i</span><div><strong>Информация</strong><p>Заявка будет обработана в течение рабочего дня.</p></div></div>
-            <div class="alert alert--success" role="status"><span class="alert__symbol" aria-hidden="true">✓</span><div><strong>Сохранено</strong><p>Изменения успешно применены к проекту.</p></div></div>
-            <div class="alert alert--error" role="alert"><span class="alert__symbol" aria-hidden="true">!</span><div><strong>Ошибка</strong><p>Не удалось отправить форму. Проверьте данные.</p></div></div>
-            <div class="alert alert--warning" role="alert"><span class="alert__symbol" aria-hidden="true">!</span><div><strong>Предупреждение</strong><p>Срок ответа на заявку истекает.</p></div></div>
-          </div>
-        </section>
+        <section class="lab-section" id="fields" aria-labelledby="fields-title"><div class="section-heading"><div><span class="eyebrow">COMPONENT 02</span><h2 id="fields-title">Поля и валидация</h2></div><span class="ui-tag ui-tag--warning">сложное поведение</span></div><p class="section-intro">Сообщение об ошибке не должно появляться до взаимодействия пользователя. Фокус должен сохраняться во всех темах.</p><form class="form-grid" id="demo-form" novalidate><div class="ui-field"><label for="user-name">Имя сотрудника <span aria-hidden="true">*</span></label><input type="text" id="user-name" name="name" required placeholder="Например, Мария Орлова"><span class="ui-field__hint" id="name-hint">Укажите имя для сохранения изменений</span></div><div class="ui-field"><label for="user-email">Корпоративная почта <span aria-hidden="true">*</span></label><input type="email" id="user-email" name="email" required placeholder="name@company.ru" aria-describedby="email-hint"><span class="ui-field__hint" id="email-hint">Мы отправим подтверждение на эту почту</span></div><div class="ui-field ui-field--full"><label for="user-note">Комментарий</label><textarea id="user-note" rows="3" placeholder="Сообщение проектной команде"></textarea></div><div class="ui-field__actions"><button class="ui-button ui-button--primary" type="submit">Проверить форму</button><span id="form-feedback" role="status" aria-live="polite"></span></div></form></section>
+        <section class="lab-section" id="cards" aria-labelledby="cards-title"><div class="section-heading"><div><span class="eyebrow">COMPONENT 03</span><h2 id="cards-title">Карточки в контейнере</h2></div><span class="ui-tag ui-tag--neutral">длинный контент</span></div><p class="section-intro">Компонент должен выдерживать вложенные элементы, длинные заголовки и ширину 320 px.</p><div class="card-grid"><article class="ui-card"><div class="ui-card__meta"><span class="ui-tag ui-tag--success">Работает</span><span>№ 01</span></div><h3>Локальные переменные</h3><p>Карточка использует значения из семантических токенов и не зависит от оформления родителя.</p><a href="#tags" class="ui-button ui-button--secondary ui-button--sm">Смотреть теги</a></article><article class="ui-card ui-card--featured"><div class="ui-card__meta"><span class="ui-tag ui-tag--warning">Ревью</span><span>№ 02</span></div><h3>Очень длинное название компонента, которое не должно ломать адаптивную сетку</h3><p>При увеличении текста, изменении темы и ширины блока элементы должны переноситься без горизонтальной прокрутки.</p><button class="ui-button ui-button--ghost ui-button--sm" type="button">Подробнее</button></article><article class="ui-card"><div class="ui-card__meta"><span class="ui-tag ui-tag--danger">Риск</span><span>№ 03</span></div><h3>Вложенное уведомление</h3><p>Проверка конфликта между стилями карточки и вложенного уведомления.</p><div class="ui-alert ui-alert--warning" role="status"><strong>Внимание</strong><p>Вложенный текст не должен наследовать чужие размеры.</p></div></article></div></section>
+        <section class="lab-section" id="tags" aria-labelledby="tags-title"><div class="section-heading"><div><span class="eyebrow">COMPONENT 04</span><h2 id="tags-title">Метки статуса</h2></div><span class="ui-tag ui-tag--neutral">неинтерактивные</span></div><div class="sample-panel"><div class="sample-row"><span class="ui-tag ui-tag--neutral">Черновик</span><span class="ui-tag ui-tag--success">Одобрено</span><span class="ui-tag ui-tag--warning">На проверке</span><span class="ui-tag ui-tag--danger">Отклонено</span></div><p class="mini-note">Метки не являются кнопками: не добавляйте им ложных интерактивных состояний.</p></div></section>
+        <section class="lab-section" id="alerts" aria-labelledby="alerts-title"><div class="section-heading"><div><span class="eyebrow">COMPONENT 05</span><h2 id="alerts-title">Уведомления</h2></div><span class="ui-tag ui-tag--neutral">4 роли</span></div><div class="alerts-stack"><div class="ui-alert ui-alert--info" role="status"><div><strong>Информация</strong><p>Новая версия элементов доступна в тестовой среде.</p></div><button class="ui-alert__dismiss" type="button" aria-label="Закрыть уведомление">×</button></div><div class="ui-alert ui-alert--success" role="status"><div><strong>Успешно</strong><p>Изменения сохранены в рабочем пространстве.</p></div><button class="ui-alert__dismiss" type="button" aria-label="Закрыть уведомление">×</button></div><div class="ui-alert ui-alert--warning" role="status"><div><strong>Предупреждение</strong><p>Остались неподтверждённые настройки интерфейса.</p></div><button class="ui-alert__dismiss" type="button" aria-label="Закрыть уведомление">×</button></div><div class="ui-alert ui-alert--danger" role="alert"><div><strong>Ошибка</strong><p>Каскад переопределил ожидаемое состояние.</p></div><button class="ui-alert__dismiss" type="button" aria-label="Закрыть уведомление">×</button></div></div><button id="restore-alerts" class="ui-button ui-button--secondary ui-button--sm" type="button">Восстановить уведомления</button></section>
+        <section class="lab-section" id="switches" aria-labelledby="switches-title"><div class="section-heading"><div><span class="eyebrow">COMPONENT 06</span><h2 id="switches-title">Переключатели</h2></div><span class="ui-tag ui-tag--warning">клавиатура</span></div><div class="settings-list"><label class="ui-switch"><span class="ui-switch__copy"><strong>Системные уведомления</strong><small>Включить обновления о критических событиях</small></span><input id="switch-notifications" type="checkbox" checked><span class="ui-switch__track" aria-hidden="true"><span class="ui-switch__thumb"></span></span></label><label class="ui-switch"><span class="ui-switch__copy"><strong>Автосохранение изменений</strong><small>Применять настройки без подтверждения</small></span><input id="switch-autosave" type="checkbox"><span class="ui-switch__track" aria-hidden="true"><span class="ui-switch__thumb"></span></span></label><label class="ui-switch"><span class="ui-switch__copy"><strong>Заблокированная функция</strong><small>Недоступна по политике компании</small></span><input id="switch-locked" type="checkbox" disabled><span class="ui-switch__track" aria-hidden="true"><span class="ui-switch__thumb"></span></span></label></div><p id="switch-feedback" class="mini-note" role="status">Проверьте Tab и пробел на активных переключателях.</p></section>
+        <section class="lab-section" id="dialogs" aria-labelledby="dialogs-title"><div class="section-heading"><div><span class="eyebrow">COMPONENT 07</span><h2 id="dialogs-title">Модальное окно</h2></div><span class="ui-tag ui-tag--neutral">native dialog</span></div><div class="sample-panel"><p>Откройте окно, нажмите Tab, затем Esc. В модальном режиме элементы под окном должны быть неактивны.</p><button class="ui-button ui-button--primary" type="button" data-open-dialog>Открыть окно настроек</button></div></section>
       </div>
-      <footer class="footer"><span>ATLAS UI Kit · Практика по дизайн-токенам</span><span>HTML / CSS Custom Properties / Vanilla JS</span></footer>
-    </main>
-  </div>
+    </div>
+    <section class="shell incidents" id="incidents"><div class="section-heading"><div><span class="eyebrow">QUALITY ASSURANCE</span><h2>Журнал входящих жалоб</h2></div><span class="ui-tag ui-tag--warning">часть жалоб — симптомы одной причины</span></div><div class="incident-grid"><article><b>UX-141</b><h3>«Опасная» кнопка перезаписала стиль метки</h3><p>После сборки статус в карточке стал выглядеть как кнопка удаления.</p></article><article><b>UX-142</b><h3>На телефоне появился горизонтальный скролл</h3><p>Проблема воспроизводится при 320 px и длинном названии карточки.</p></article><article><b>UX-143</b><h3>Клавиатура не видит переключатель</h3><p>На Tab нельзя перейти к контролу, хотя мышью переключение работает.</p></article><article><b>UX-144</b><h3>Модальное окно не является модальным</h3><p>Можно перейти к элементам страницы, остающимся под диалогом.</p></article></div></section>
+    <section class="shell legacy-zone" id="legacy-zone" aria-labelledby="legacy-title"><span class="eyebrow">THIRD-PARTY WIDGET</span><h2 id="legacy-title">Унаследованный виджет подрядчика</h2><p>Этот блок нельзя удалять. После исправления он должен остаться работоспособным и визуально отделённым от новой библиотеки.</p><div class="legacy-widget"><h3>Согласование закупки</h3><p>Устаревший внешний интерфейс: его селекторы конфликтуют с компонентами Atlas UI.</p><button class="legacy-action" type="button">Открыть заявку</button></div></section>
+  </main>
+  <footer class="site-footer"><div class="shell">ATLAS UI · CSS Architecture Rescue · Учебный проект. Встроенные ошибки введены намеренно.</div></footer>
+  <dialog class="ui-dialog" id="settings-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description"><form method="dialog"><div class="ui-dialog__head"><span class="eyebrow">WORKSPACE SETTINGS</span><button class="ui-button ui-button--ghost ui-button--sm" value="cancel" aria-label="Закрыть окно" type="submit">×</button></div><h2 id="dialog-title">Настройка интерфейса</h2><p id="dialog-description">Измените параметры тестовой области и проверьте поведение фокуса.</p><div class="ui-field"><label for="dialog-team">Название команды</label><input id="dialog-team" type="text" value="Frontend Lab"></div><div class="ui-dialog__actions"><button class="ui-button ui-button--secondary" value="cancel">Отмена</button><button class="ui-button ui-button--primary" value="save">Сохранить</button></div></form></dialog>
 </body>
 </html>

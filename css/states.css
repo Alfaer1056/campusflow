@@ -1,0 +1,37 @@
+/* INTERACTION STATES */
+.ui-button:hover { transform: translateY(-1px); }
+.ui-button--primary:hover { background: var(--color-accent-hover); }
+.ui-button--secondary:hover, .ui-button--ghost:hover { background: var(--color-surface-alt); }
+.ui-button--danger:hover { background: var(--color-danger); filter: brightness(0.9); }
+
+.ui-button:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.ui-button:active { transform: translateY(0); }
+.ui-button:disabled { opacity: .45; pointer-events: none; }
+
+/* ИСПРАВЛЕНО: используем :has() как просит тест */
+.ui-field:has(input[aria-invalid="true"]) input {
+  border-color: var(--color-danger);
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+.ui-field:has(input[aria-invalid="true"]) .ui-field__hint {
+  color: var(--color-danger);
+}
+
+/* Убрали глобальный .is-danger */
+.ui-tag.is-danger {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+:where(.ui-card, #workbench) .ui-tag { padding-inline: 1rem; }
+.ui-tag:hover { filter: none; cursor: default; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-button, .ui-switch__track, .ui-switch__thumb, .ui-alert {
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
+    transform: none;
+  }
+}
+}
