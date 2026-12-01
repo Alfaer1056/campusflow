@@ -1,0 +1,7 @@
+/* Точка входа. */
+@layer reset, vendor, tokens, base, components, states, utilities;
+@import url('./vendor.css') layer(vendor);
+@import url('./tokens.css') layer(tokens);
+@import url('./base.css') layer(base);
+@import url('./ui.css') layer(components);
+@import url('./incident.css') layer(components);
