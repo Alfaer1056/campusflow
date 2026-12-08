@@ -1,59 +1,119 @@
-const root = document.documentElement;
-const themeToggle = document.querySelector('#theme-toggle');
-const dialog = document.querySelector('#settings-dialog');
+import { state, addProject, changeStatus, removeProject } from './state.js';
+import { readStorage, writeStorage } from './storage.js';
+import { render } from './render.js';
 
-function toggleTheme() {
-  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  root.dataset.theme = next;
-  themeToggle.setAttribute('aria-pressed', String(next === 'dark'));
-  themeToggle.textContent = next === 'dark' ? '☀️ Светлая тема' : '🌙 Сменить тему';
+const $ = (sel) => document.querySelector(sel);
+
+async function loadProjects() {
+  state.phase = 'loading';
+  render();
+
+  // Проверяем сохранение
+  const saved = readStorage();
+  if (saved) {
+    state.projects = saved.projects;
+    state.theme = saved.theme;
+    if (saved.theme) document.documentElement.dataset.theme = saved.theme;
+    state.phase = 'success';
+    return render();
+  }
+
+  // Если нет сохранения - грузим JSON
+  try {
+    await new Promise(r => setTimeout(r, 400)); // Искусственная задержка
+    const res = await fetch('./data/error.json');
+    if (!res.ok) throw new Error('Network error');
+    state.projects = await res.json();
+    state.phase = 'success';
+  } catch (e) {
+    state.phase = 'error';
+  }
+  render();
 }
-themeToggle.addEventListener('click', toggleTheme);
 
-// ИСПРАВЛЕНО: используем showModal() вместо show()
-for (const trigger of document.querySelectorAll('#open-dialog, [data-open-dialog]')) {
-  trigger.addEventListener('click', () => dialog.showModal());
+function saveState() {
+  writeStorage(state.projects, state.theme);
 }
 
-// ИСПРАВЛЕНО: валидация теперь управляется состоянием touched
-const form = document.querySelector('#demo-form');
-const inputs = form.querySelectorAll('input[required]');
-
-inputs.forEach(input => {
-  // при потере фокуса показываем ошибку
-  input.addEventListener('blur', () => {
-    input.dataset.touched = 'true';
-    input.setAttribute('aria-invalid', String(!input.checkValidity()));
+function bindEvents() {
+  // Поиск и фильтр
+  $('#query').addEventListener('input', (e) => {
+    state.query = e.target.value;
+    render();
   });
-  // при вводе обновляем, только если поле уже было тронуто
-  input.addEventListener('input', () => {
-    if (input.dataset.touched === 'true') {
-      input.setAttribute('aria-invalid', String(!input.checkValidity()));
+  $('#filter').addEventListener('change', (e) => {
+    state.filter = e.target.value;
+    render();
+  });
+  $('#reset').addEventListener('click', () => {
+    state.query = '';
+    state.filter = 'all';
+    $('#query').value = '';
+    $('#filter').value = 'all';
+    render();
+  });
+
+  // Тема
+  $('#theme').addEventListener('click', () => {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = state.theme;
+    $('#theme').setAttribute('aria-pressed', state.theme === 'dark');
+    saveState();
+  });
+
+  // Retry
+  $('#retry').addEventListener('click', loadProjects);
+
+  // Добавление
+  const dialog = $('#dialog');
+  $('#add').addEventListener('click', () => dialog.showModal());
+  $('#cancel').addEventListener('click', () => dialog.close());
+  $('#form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const title = e.target.title.value.trim();
+    const desc = e.target.description.value.trim();
+    const error = $('#form-error');
+
+    if (title.length < 3 || title.length > 80) {
+      error.textContent = 'Название должно быть от 3 до 80 символов.';
+      return;
+    }
+    if (desc.length < 5 || desc.length > 240) {
+      error.textContent = 'Описание должно быть от 5 до 240 символов.';
+      return;
+    }
+
+    error.textContent = '';
+    addProject(title, desc);
+    state.query = '';
+    state.filter = 'all';
+    $('#query').value = '';
+    $('#filter').value = 'all';
+
+    dialog.close();
+    saveState();
+    render();
+  });
+
+  // Делегирование для карточек (Смена статуса и удаление)
+  $('#projects').addEventListener('change', (e) => {
+    if (e.target.matches('select[data-action="status"]')) {
+      changeStatus(e.target.dataset.id, e.target.value);
+      saveState();
+      render();
     }
   });
-});
 
-form.addEventListener('submit', (event) => {
-  event.preventDefault();
-  let hasErrors = false;
-  for (const input of inputs) {
-    input.dataset.touched = 'true';
-    const invalid = !input.checkValidity();
-    input.setAttribute('aria-invalid', String(invalid));
-    if (invalid) hasErrors = true;
-  }
-  document.querySelector('#form-feedback').textContent = hasErrors ? 'Исправьте поля формы.' : 'Данные прошли проверку.';
-});
-
-const alerts = document.querySelector('.alerts-stack');
-const initialAlerts = alerts.innerHTML;
-alerts.addEventListener('click', (event) => {
-  const dismiss = event.target.closest('.ui-alert__dismiss');
-  if (dismiss) dismiss.closest('.ui-alert')?.remove();
-});
-document.querySelector('#restore-alerts').addEventListener('click', () => { alerts.innerHTML = initialAlerts; });
-for (const input of document.querySelectorAll('.ui-switch input')) {
-  input.addEventListener('change', () => {
-    document.querySelector('#switch-feedback').textContent = `${input.closest('.ui-switch').querySelector('strong').textContent}: ${input.checked ? 'включено' : 'выключено'}`;
+  $('#projects').addEventListener('click', (e) => {
+    if (e.target.matches('button[data-action="delete"]')) {
+      if (confirm('Удалить проект?')) {
+        removeProject(e.target.dataset.id);
+        saveState();
+        render();
+      }
+    }
   });
 }
+
+bindEvents();
+loadProjects();

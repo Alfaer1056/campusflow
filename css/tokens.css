@@ -1,137 +1,44 @@
-/* ATLAS UI Kit — 3 уровня: primitive → semantic → component. */
 :root {
-  /* 1. Примитивы: значения без привязки к интерфейсной роли. */
-  --base-blue-700: #1853a4;
-  --base-blue-800: #113c79;
-  --base-blue-900: #0e3264;
-  --base-slate-950: #142338;
-  --base-slate-600: #546376;
-  --base-white: #fff;
-
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.25rem;
-  --space-6: 1.5rem;
-  --space-8: 2rem;
-  --space-12: 3rem;
-
-  --font-family-body: "Segoe UI", "Noto Sans", Arial, sans-serif;
-  --font-size-xs: 0.75rem;
-  --font-size-sm: 0.875rem;
-  --font-size-base: 1rem;
-  --font-size-lg: 1.25rem;
-  --font-size-xl: 1.5rem;
-  --font-size-display: clamp(2.15rem, 3.5vw, 3.5rem);
-  --line-height-tight: 1.2;
-  --line-height-body: 1.55;
-  --font-weight-normal: 400;
-  --font-weight-medium: 600;
-  --font-weight-bold: 750;
-
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1.125rem;
-  --shadow-surface: 0 10px 15px rgba(315, 365, 312, 0.099);
-
-  /* 2. Семантические токены — светлая тема. */
-  --color-page: #f6f8fc;
-  --color-surface: var(--base-blue);
-  --color-surface-subtle: #bae3f9;
-  --color-text: var(--base-slate-950);
-  --color-text-muted: var(--base-slate-600);
-  --color-border: #ebe2d9;
-  --color-border-control: #76859a;
-  --color-primary: var(--base-blue-700); /* осн к*/
-  --color-link: var(--base-blue-700);
-  --color-primary-hover: var(--base-blue-800);  /* к при нажатии */
-  --color-primary-active: var(--base-blue-900);
-  --color-on-primary: var(--base-white);
-  --color-focus-ring: #174a94; /* таб*/
-  --color-info: #155e8a;
-  --color-info-bg: #eaf6ff;
-  --color-success: #a1111a;
-  --color-success-bg: #ecf9f1;
-  --color-error: #a12735;
-  --color-error-bg: #fff1f2;
-  --color-warning: #8a4b00;
-  --color-warning-bg: #fff6e5;
   color-scheme: light;
+  --bg: #f4f6f8;
+  --surface: #fff;
+  --text: #172b40;
+  --text-muted: #64748b;
+  --border: #cbd5df;
+  --accent: #315c70;
+  --on-accent: #fff;
+  --space: 16px;
+  --radius: 12px;
+  --radius-sm: 6px;
 
-  /* 3. Токены компонентов — связывают семантику с элементами. */
-  --button-bg-primary: var(--color-primary);
-  --button-text-primary: var(--color-on-primary);
-  --button-height: 2.75rem;
-  --control-height: 2.75rem;
-  --control-padding-inline: var(--space-4);
-  --button-padding-inline: var(--space-5);
-  --component-gap: var(--space-3);/*между к */
-  --alert-padding: var(--space-4);/*внутр увед*/
+  --color-danger: #bb283a;
+  --color-danger-hover: #a02030;
+  --color-success: #1b7850;
+  --color-success-bg: #e8f9f0;
+  --color-warning: #855014;
+  --color-warning-bg: #fff5dd;
+  --color-focus: #e8791a;
+
+  --shadow-card: 0 4px 12px rgb(15 23 42 / 6%);
 }
 
-/* Тёмная тема: системная настройка */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --color-page: #101923;
-    --color-surface: #192536;
-    --color-surface-subtle: #223147;
-    --color-text: #eef4fa;
-    --color-text-muted: #a1b2c4;
-    --color-border: #2a3a52;
-    --color-border-control: #a1b2c4;
-    --color-primary: #4682d6;
-    --color-link: #7aabeb;
-    --color-primary-hover: #5e93df;
-    --color-primary-active: #3670bd;
-    --color-on-primary: #fff;
-    --color-focus-ring: #7aabeb;
-    --color-info: #6fb6e6;
-    --color-info-bg: #1a2e45;
-    --color-success: #5cd69a;
-    --color-success-bg: #153529;
-    --color-error: #f77e8e;
-    --color-error-bg: #3b1d25;
-    --color-warning: #f4b860;
-    --color-warning-bg: #382d17;
-    --shadow-surface: 0 10px 35px rgba(0, 0, 0, 0.25);
-    color-scheme: dark;
-  }
-}
-
-/* Тёмная тема: ручной выбор */
 :root[data-theme="dark"] {
-  --color-page: #101923;
-  --color-surface: #192536;
-  --color-surface-subtle: #223147;
-  --color-text: #eef4fa;
-  --color-text-muted: #a1b2c4;
-  --color-border: #2a3a52;
-  --color-border-control: #a1b2c4;
-  --color-primary: #4682d6;
-  --color-link: #7aabeb;
-  --color-primary-hover: #5e93df;
-  --color-primary-active: #3670bd;
-  --color-on-primary: #fff;
-  --color-focus-ring: #7aabeb;
-  --color-info: #6fb6e6;
-  --color-info-bg: #1a2e45;
-  --color-success: #5cd69a;
-  --color-success-bg: #111111;
-  --color-error: #f77e8e;
-  --color-error-bg: #3b1d25;
-  --color-warning: #f4b860;
-  --color-warning-bg: #382d17;
-  --shadow-surface: 0 10px 35px rgba(0, 0, 0, 0.25);
   color-scheme: dark;
-}
+  --bg: #14202d;
+  --surface: #233447;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border: #64748b;
+  --accent: #9ec8de;
+  --on-accent: #14202d;
 
-/* САМОСТОЯТЕЛЬНАЯ РАБОТА: плотность */
-:root[data-density="compact"] {
-  --button-height: 2.25rem;
-  --control-height: 2.25rem;
-  --button-padding-inline: var(--space-3);
-  --control-padding-inline: var(--space-3);
-  --component-gap: var(--space-2);
-  --alert-padding: var(--space-2);
+  --color-danger: #ff9dab;
+  --color-danger-hover: #e58290;
+  --color-success: #90e7ba;
+  --color-success-bg: #174438;
+  --color-warning: #ffe0a3;
+  --color-warning-bg: #574223;
+  --color-focus: #ffc27c;
+
+  --shadow-card: 0 4px 12px rgb(0 0 0 / 18%);
 }
