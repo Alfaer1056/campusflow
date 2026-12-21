@@ -1,3 +1,4 @@
-import './styles/base.css';
+import {startRouter} from './router.js';
+import {renderRoute} from './views/pages.js';
 
-console.log('CampusFlow started');
+startRouter(renderRoute);
